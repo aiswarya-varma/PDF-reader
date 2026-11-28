@@ -1,9 +1,18 @@
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 def create_chunk(pages, chunk_size, overlap):
     if chunk_size <= 0:
         raise ValueError("Chunk size must be greater than 0.")
 
     if overlap < 0 or overlap >= chunk_size:
         raise ValueError("Overlap must be non-negative and less than the chunk size.")
+
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=overlap,
+        separators=["\n\n", "\n", " ", ""],
+        length_function=len,
+    )
 
     chunks = []
 
@@ -14,22 +23,13 @@ def create_chunk(pages, chunk_size, overlap):
         if not text or not text.strip():
             continue  # Skip empty pages
 
-        start = 0
-        chunk_index = 0
+        page_chunks = splitter.split_text(text)
 
-        while start < len(text):
-            end = start + chunk_size
-
-            chunk = text[start:end].strip()
-
-            if chunk:
-                chunks.append({
-                    "page_number": page_number,
-                    "chunk_index": chunk_index,
-                    "text": chunk
-                })
-                chunk_index += 1
-
-            start += chunk_size - overlap
+        for i, chunk in enumerate(page_chunks):
+            chunks.append({
+                "page_number": page_number,
+                "chunk_index": i,
+                "text": chunk
+            })
 
     return chunks
