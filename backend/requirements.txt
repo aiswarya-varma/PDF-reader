@@ -3,3 +3,7 @@ uvicorn[standard]
 pymupdf
 python-multipart
 langchain-text-splitters
+langchain-chroma
+chromadb
+sentence-transformers
+langchain-huggingface
