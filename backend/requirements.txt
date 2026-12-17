@@ -7,3 +7,6 @@ langchain-chroma
 chromadb
 sentence-transformers
 langchain-huggingface
+python-dotenv
+pydantic
+langchain-groq
